@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="About the research context, design language and student project behind The World Is Moving Forward.">
+  <title>About | The World Is Moving Forward</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/country-model.js" defer></script>
+  <script src="js/data-loader.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body class="page--about">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header container">
+    <a class="home-link" href="index.html">
+      <span class="home-link__icon" aria-hidden="true"><img src="assets/icons/chevron-left.svg" alt="" width="24" height="24"></span>
+      <span class="home-link__text">Home</span>
+    </a>
+    <span class="page-label" aria-hidden="true">About</span>
+    <nav class="primary-nav" aria-label="Primary">
+      <ul>
+        <li><a href="map.html">Map</a></li>
+        <li><a href="chart.html">Chart</a></li>
+        <li><a href="list.html">List</a></li>
+        <li><a href="about.html" aria-current="page">About</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main-content" class="container" tabindex="-1">
+    <div id="data-feedback" class="data-feedback" hidden>
+      <p id="data-error" role="alert"></p>
+      <button id="retry-data" class="button" type="button">Try again</button>
+    </div>
+    <noscript><p class="preview-note">JavaScript is off. Navigation and the text preview remain available; interactive search and country selection require JavaScript. <a href="data/countries.json" download>Download the reviewed dataset</a>.</p></noscript>
+    <div class="about-heading page-heading">
+      <h1>A story of change.</h1>
+    </div>
+    <div class="article-layout">
+      <div class="about-story stack">
+        <section class="stack" aria-labelledby="about-story-title">
+          <h2 id="about-story-title">The world is moving forward.</h2>
+          <p>This project translates information about country-wide bans on corporal punishment of children into a visual story. It brings a global pattern into view while leaving room for individual country stories.</p>
+          <p>The starting point is a simple question: how can a serious topic become easier to explore without losing its meaning?</p>
+        </section>
+        <section id="research" class="stack" aria-labelledby="research-title">
+          <h2 id="research-title">The people behind the evidence</h2>
+          <p>The original design credits the research of Andrew Grogan-Kaylor, Sandra K. Danziger Collegiate Professor of Social Work at the University of Michigan School of Social Work.</p>
+          <p>The original design draws on his <a href="https://agrogan1.github.io/CPbans.html">Corporal Punishment Bans research page</a>. The reviewed website records now follow the <a href="https://endcorporalpunishment.org/countdown/">End Corporal Punishment Countdown</a>, cross-checked against its <a href="https://endcorporalpunishment.org/global-progress/global-table-of-legality/">global legality table</a>. Every country detail links to its individual report.</p>
+          <a class="button button--primary" href="https://agrogan1.github.io/CPbans.html">Read Article</a>
+        </section>
+        <section id="data-notes" class="stack" aria-labelledby="data-notes-title">
+          <h2 id="data-notes-title">A snapshot, with context</h2>
+          <p>This dataset contains <span data-stat="total">70</span> state records in the source timeline through 2025, checked on <span data-checked-date>11 December 2026</span>. It excludes the nations and territories listed separately by the source. It is a dated research snapshot, not a live legal-status service.</p>
+          <p>Map colors progress from older year groups in muted purple and pink to more recent groups in bright yellow. Every chart bubble also has a readable decade and count, so color is not the only way to understand it.</p>
+          <p>The globe uses five-year color groups from 1975 onward, with 2020–2025 in the final group. Gray areas are outside this dataset; gray does not mean a country has no prohibition. Search and country details provide the name and recorded year without relying on color.</p>
+          <p>“Recorded ban year” means the year in the Countdown series, which is not a uniform enactment-date or commencement-date series. For example, the Czech Republic is recorded in 2025 while its report gives 1 January 2026 as the effective date. Switzerland’s October 2025 report anticipated commencement in 2026; the exact date is not established here.</p>
+        </section>
+        <section class="stack" aria-labelledby="credits-title">
+          <h2 id="credits-title">Serious evidence, approachable design</h2>
+          <p>The visual identity was developed in SI 616 and extended into this responsive website for SI 539. Ubuntu typography and restrained brown tones give the interface a clear structure; colored circles carry the information.</p>
+          <p>The visual language takes its cue from objects that can stack, cluster and roll. Its aim is to invite curiosity while treating the subject with care.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

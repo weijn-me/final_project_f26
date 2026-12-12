@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Search and sort the reviewed country timeline, then open any country to read its record and sources.">
+  <title>List | The World Is Moving Forward</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/country-model.js" defer></script>
+  <script src="js/data-loader.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body class="page--list">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header container">
+    <a class="home-link" href="index.html">
+      <span class="home-link__icon" aria-hidden="true"><img src="assets/icons/chevron-left.svg" alt="" width="24" height="24"></span>
+      <span class="home-link__text">Home</span>
+    </a>
+    <span class="page-label" aria-hidden="true">List</span>
+    <nav class="primary-nav" aria-label="Primary">
+      <ul>
+        <li><a href="map.html">Map</a></li>
+        <li><a href="chart.html">Chart</a></li>
+        <li><a href="list.html" aria-current="page">List</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main-content" class="container" tabindex="-1">
+    <div id="data-feedback" class="data-feedback" hidden>
+      <p id="data-error" role="alert"></p>
+      <button id="retry-data" class="button" type="button">Try again</button>
+    </div>
+    <noscript><p class="preview-note">JavaScript is off. Navigation and the text preview remain available; interactive search and country selection require JavaScript. <a href="data/countries.json" download>Download the reviewed dataset</a>.</p></noscript>
+    <div class="list-layout">
+      <div class="list-intro stack">
+        <h1>Country list</h1>
+        <p class="small">Explore <span data-stat="total">70</span> country records by name, source year or region.</p>
+      </div>
+      <section class="list-content" aria-labelledby="list-title">
+        <h2 id="list-title" class="visually-hidden">Country records</h2>
+        <div class="search-preview">
+          <label class="visually-hidden" for="list-search">Search countries by name, alias or code</label>
+          <input id="list-search" type="search" placeholder="Search a country ..." disabled data-needs-data maxlength="100" autocomplete="off" aria-controls="country-list" aria-describedby="list-preview-note">
+        </div>
+        <div class="sort-bar" role="group" aria-label="Sort countries">
+          <span>Rank by</span>
+          <div class="sort-tabs">
+            <button class="sort-bar__selected" type="button" data-sort="year" data-needs-data aria-pressed="true" disabled>Year</button>
+            <button type="button" data-sort="name" data-needs-data aria-pressed="false" disabled>A - Z</button>
+            <button type="button" data-sort="region" data-needs-data aria-pressed="false" disabled>Region</button>
+          </div>
+        </div>
+        <p id="list-results-count" class="visually-hidden" role="status" aria-live="polite">Eight-country text preview.</p>
+        <ul id="country-list" class="country-list"><li><a class="country-row" href="map.html?country=SWE#country-details" aria-label="Sweden, 1979, Europe. Read the sample country story."><span class="flag flag--sweden" aria-hidden="true"><img src="assets/images/flag-sweden.png" alt="" width="1024" height="346"></span>
+              <span class="country-row__text"><span class="country-row__name">Sweden</span><span class="country-row__meta"><span class="visually-hidden">Recorded ban year: </span>1979 - Europe</span></span>
+              <img class="country-row__arrow" src="assets/icons/chevron-right.svg" alt="" width="24" height="24"></a></li><li><div class="country-row"><span class="flag flag--finland" aria-hidden="true"><img src="assets/images/flag-finland.png" alt="" width="330" height="202"></span>
+              <span class="country-row__text"><span class="country-row__name">Finland</span><span class="country-row__meta"><span class="visually-hidden">Recorded ban year: </span>1983 - Europe</span></span>
+              <img class="country-row__arrow" src="assets/icons/chevron-right.svg" alt="" width="24" height="24"></div></li><li><div class="country-row"><span class="flag flag--norway" aria-hidden="true"><img src="assets/images/flag-norway.png" alt="" width="250" height="182"></span>
+              <span class="country-row__text"><span class="country-row__name">Norway</span><span class="country-row__meta"><span class="visually-hidden">Recorded ban year: </span>1987 - Europe</span></span>
+              <img class="country-row__arrow" src="assets/icons/chevron-right.svg" alt="" width="24" height="24"></div></li><li><div class="country-row"><span class="flag flag--austria" aria-hidden="true"><img src="assets/images/flag-austria.png" alt="" width="275" height="183"></span>
+              <span class="country-row__text"><span class="country-row__name">Austria</span><span class="country-row__meta"><span class="visually-hidden">Recorded ban year: </span>1989 - Europe</span></span>
+              <img class="country-row__arrow" src="assets/icons/chevron-right.svg" alt="" width="24" height="24"></div></li><li><div class="country-row"><span class="flag flag--cyprus" aria-hidden="true"><img src="assets/images/flag-cyprus.png" alt="" width="1200" height="800"></span>
+              <span class="country-row__text"><span class="country-row__name">Cyprus</span><span class="country-row__meta"><span class="visually-hidden">Recorded ban year: </span>1994 - Asia</span></span>
+              <img class="country-row__arrow" src="assets/icons/chevron-right.svg" alt="" width="24" height="24"></div></li><li><div class="country-row"><span class="flag flag--latvia" aria-hidden="true"><img src="assets/images/flag-latvia.png" alt="" width="960" height="480"></span>
+              <span class="country-row__text"><span class="country-row__name">Latvia</span><span class="country-row__meta"><span class="visually-hidden">Recorded ban year: </span>1998 - Europe</span></span>
+              <img class="country-row__arrow" src="assets/icons/chevron-right.svg" alt="" width="24" height="24"></div></li><li><div class="country-row"><span class="flag flag--croatia" aria-hidden="true"><img src="assets/images/flag-croatia.png" alt="" width="330" height="165"></span>
+              <span class="country-row__text"><span class="country-row__name">Croatia</span><span class="country-row__meta"><span class="visually-hidden">Recorded ban year: </span>1999 - Europe</span></span>
+              <img class="country-row__arrow" src="assets/icons/chevron-right.svg" alt="" width="24" height="24"></div></li><li><div class="country-row"><span class="flag flag--bulgaria" aria-hidden="true"><img src="assets/images/flag-bulgaria.png" alt="" width="290" height="174"></span>
+              <span class="country-row__text"><span class="country-row__name">Bulgaria</span><span class="country-row__meta"><span class="visually-hidden">Recorded ban year: </span>2000 - Europe</span></span>
+              <img class="country-row__arrow" src="assets/icons/chevron-right.svg" alt="" width="24" height="24"></div></li></ul>
+        <section id="list-empty" class="empty-state stack" hidden aria-labelledby="empty-title"><h3 id="empty-title">No countries found</h3><p>Try another name or country code.</p><button id="clear-list-search" class="button" type="button">Clear search</button></section>
+        <p id="list-preview-note" class="preview-note">Search by name, alias or country code. Open a country to read its record and sources.</p>
+        <p class="preview-note">Years follow the reviewed source timeline. <a href="about.html#data-notes">Read the data notes</a>.</p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

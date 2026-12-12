@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore the country timeline on an interactive globe. Search, rotate, and select countries to read sourced details.">
+  <title>Map | The World Is Moving Forward</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/country-model.js" defer></script>
+  <script src="js/data-loader.js" defer></script>
+  <script src="js/vendor/d3-7.9.0.min.js" defer></script>
+  <script src="js/vendor/topojson-client-3.1.0.min.js" defer></script>
+  <script src="js/globe-model.js" defer></script>
+  <script src="js/globe.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body class="page--map">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header container">
+    <a class="home-link" href="index.html">
+      <span class="home-link__icon" aria-hidden="true"><img src="assets/icons/chevron-left.svg" alt="" width="24" height="24"></span>
+      <span class="home-link__text">Home</span>
+    </a>
+    <span class="page-label" aria-hidden="true">Map</span>
+    <nav class="primary-nav" aria-label="Primary">
+      <ul>
+        <li><a href="map.html" aria-current="page">Map</a></li>
+        <li><a href="chart.html">Chart</a></li>
+        <li><a href="list.html">List</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main-content" class="container" tabindex="-1">
+    <div id="data-feedback" class="data-feedback" hidden>
+      <p id="data-error" role="alert"></p>
+      <button id="retry-data" class="button" type="button">Try again</button>
+    </div>
+    <noscript><p class="preview-note">JavaScript is off. Navigation and the text preview remain available; interactive search and country selection require JavaScript. <a href="data/countries.json" download>Download the reviewed dataset</a>.</p></noscript>
+    <div class="map-layout">
+      <section class="map-overview" aria-labelledby="map-title">
+        <form id="country-search-form" class="search-preview" role="search" aria-label="Find a country">
+          <label class="visually-hidden" for="map-search">Find a country by name, alias or code</label>
+          <input id="map-search" type="search" placeholder="Search a country ..." disabled data-needs-data maxlength="100" autocomplete="off" aria-describedby="map-search-help" aria-controls="country-search-results">
+        </form>
+        <p id="map-search-help" class="visually-hidden">Type to see matching countries. Choose a result, or enter an exact country name or code and press Enter. Escape clears the search.</p>
+        <p id="map-search-status" class="visually-hidden" role="status" aria-live="polite">Sweden text preview.</p>
+        <ul id="country-search-results" class="country-search-results" hidden aria-label="Matching countries"></ul>
+        <div class="map-summary">
+          <h1 id="map-title">World</h1>
+          <p><strong data-stat="total">70</strong> countries<br><span data-stat="firstYear">1979</span> - <span data-stat="latestYear">2025</span></p>
+        </div>
+        <figure class="map-figure">
+          <div id="globe-host" class="globe-crop" tabindex="-1" aria-busy="false">
+            <img id="globe-fallback" src="assets/images/europe-globe.png" alt="Original Europe globe illustration, retained as a preview. Its colors are a design reference; use country search or the list for the reviewed records." width="1472" height="882">
+          </div>
+          <p id="globe-country-label" hidden aria-hidden="true"></p>
+          <div id="globe-controls" class="globe-controls" role="group" aria-label="Globe controls" hidden>
+            <button type="button" data-globe-action="left" aria-label="Rotate globe left" disabled>←</button>
+            <button type="button" data-globe-action="up" aria-label="Rotate globe up" disabled>↑</button>
+            <button type="button" data-globe-action="down" aria-label="Rotate globe down" disabled>↓</button>
+            <button type="button" data-globe-action="right" aria-label="Rotate globe right" disabled>→</button>
+            <button type="button" data-globe-action="zoom-out" aria-label="Zoom out" disabled>−</button>
+            <button type="button" data-globe-action="zoom-in" aria-label="Zoom in" disabled>+</button>
+            <button type="button" class="globe-controls__text" data-globe-action="reset" disabled>Reset view</button>
+          </div>
+          <p id="globe-help" class="visually-hidden">Drag to rotate. On the globe, use arrow keys to rotate, + / − to zoom, and Home to reset. Choose a colored country to read its details. Small dots mark tiny countries; search can find every record.</p>
+          <p id="globe-status" class="visually-hidden" role="status" aria-live="polite"></p>
+          <button id="retry-globe" class="button" type="button" hidden>Retry globe</button>
+          <ul class="color-legend" aria-label="Recorded ban year groups, 1975 to 2025">
+            <li><span aria-hidden="true">75s</span><span class="visually-hidden">1975–1979</span></li>
+            <li><span aria-hidden="true">80s</span><span class="visually-hidden">1980–1984</span></li>
+            <li><span aria-hidden="true">85s</span><span class="visually-hidden">1985–1989</span></li>
+            <li><span aria-hidden="true">90s</span><span class="visually-hidden">1990–1994</span></li>
+            <li><span aria-hidden="true">95s</span><span class="visually-hidden">1995–1999</span></li>
+            <li><span aria-hidden="true">00s</span><span class="visually-hidden">2000–2004</span></li>
+            <li><span aria-hidden="true">05s</span><span class="visually-hidden">2005–2009</span></li>
+            <li><span aria-hidden="true">10s</span><span class="visually-hidden">2010–2014</span></li>
+            <li><span aria-hidden="true">15s</span><span class="visually-hidden">2015–2019</span></li>
+            <li><span aria-hidden="true">20s</span><span class="visually-hidden">2020–2025</span></li>
+          </ul>
+          <p class="globe-key-note">Recorded year · labels show the start of each group; 20s includes 2020–2025.</p>
+        </figure>
+      </section>
+      <!-- The mobile handle dismisses this in-flow card; desktop keeps it open. -->
+      <section id="country-not-found" class="panel stack" hidden aria-labelledby="not-found-title"><h2 id="not-found-title" tabindex="-1">Country not found</h2><p id="country-not-found-text"></p><a href="list.html">Browse the country list</a></section>
+      <section id="country-details" class="country-sheet" aria-labelledby="country-title">
+        <span id="sweden" class="visually-hidden" aria-hidden="true"></span>
+        <button id="close-country-details" class="sheet-handle" type="button" aria-label="Close country details" aria-controls="country-details" disabled data-needs-data>
+          <img src="assets/icons/sheet-handle.svg" alt="" width="68" height="4">
+        </button>
+        <div class="country-heading">
+          <span id="country-flag"><span class="flag flag--sweden" aria-hidden="true"><img src="assets/images/flag-sweden.png" alt="" width="1024" height="346"></span></span>
+          <h2 id="country-title" tabindex="-1">Sweden</h2>
+        </div>
+        <div class="country-story">
+          <div class="country-story__row">
+            <p id="country-description">Sweden was the first country in this timeline to adopt a full ban. Its prohibition, including in the home, dates to 1979.</p>
+            <div class="fact-bubble fact-bubble--first" role="img" aria-label="The world’s first country to ban corporal punishment">
+              <svg class="arc-label" viewBox="0 0 120 120" aria-hidden="true" focusable="false" data-figma-node="91:2458">
+              <defs><path id="arc-91-2458" d="M 83.77445983886719 41.887229919433594 C 83.77445983886719 65.02090821659291 65.02090821659291 83.77445983886719 41.887229919433594 83.77445983886719 C 18.75355162227428 83.77445983886719 0 65.02090821659291 0 41.887229919433594 C 0 18.75355162227428 18.75355162227428 0 41.887229919433594 0 C 65.02090821659291 0 83.77445983886719 18.75355162227428 83.77445983886719 41.887229919433594 Z" transform="matrix(0.5 -0.866025447845459 0.866025447845459 0.5 1.6311331987380981 74.1807861328125) rotate(-127.02523970128243 41.887229919433594 41.887229919433594)"/></defs>
+              <text font-size="13.4579439163208" xml:space="preserve"><textPath href="#arc-91-2458">World’s           country to ban CP</textPath></text>
+            </svg><span id="country-order" aria-hidden="true">1st</span>
+            </div>
+          </div>
+          <div class="country-story__row country-story__row--year">
+            <div class="fact-bubble fact-bubble--year" role="img" aria-label="Year to ban: 1979">
+              <svg class="arc-label" viewBox="0 0 120 120" aria-hidden="true" focusable="false" data-figma-node="91:2455">
+              <defs><path id="arc-91-2455" d="M 83.77445983886719 41.887229919433594 C 83.77445983886719 65.02090821659291 65.02090821659291 83.77445983886719 41.887229919433594 83.77445983886719 C 18.75355162227428 83.77445983886719 0 65.02090821659291 0 41.887229919433594 C 0 18.75355162227428 18.75355162227428 0 41.887229919433594 0 C 65.02090821659291 0 83.77445983886719 18.75355162227428 83.77445983886719 41.887229919433594 Z" transform="matrix(0.5 -0.866025447845459 0.866025447845459 0.5 1.6311331987380981 74.1807861328125) rotate(-140.58941946070803 41.887229919433594 41.887229919433594)"/></defs>
+              <text font-size="13.4579439163208" xml:space="preserve"><textPath href="#arc-91-2455">Year to ban</textPath></text>
+            </svg><span id="country-year" aria-hidden="true">1979</span>
+            </div>
+            <p id="country-story-text">The 1979 reform amended the Parenthood and Guardianship Code to explicitly prohibit physical punishment and other humiliating treatment of children.</p>
+          </div>
+        </div>
+        <p id="country-rank-note" class="country-rank-note">Position is based on recorded years; ties do not imply an order within a year.</p>
+        <dl class="country-metadata"><div><dt>Region</dt><dd id="country-region">Europe · Northern Europe</dd></div><div><dt>Country code</dt><dd id="country-code">SWE</dd></div><div id="country-effective-row" hidden><dt>Reported commencement</dt><dd id="country-effective"></dd></div></dl>
+        <section id="country-notes-section" class="country-notes" hidden aria-labelledby="country-notes-title"><h3 id="country-notes-title">Notes on this record</h3><ul id="country-notes"></ul></section>
+        <figure id="country-photo" class="country-photo">
+          <div class="country-photo__crop"><img src="assets/images/sweden-family.png" alt="Two adults and two children sitting together at a table." width="1200" height="800" loading="lazy"></div>
+          <figcaption class="visually-hidden">Photograph included in the original Sweden design.</figcaption>
+        </figure>
+        <p class="country-sheet__source"><a id="country-source" href="https://endcorporalpunishment.org/reports-on-every-state-and-territory/sweden/">Read the Sweden country report</a></p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
